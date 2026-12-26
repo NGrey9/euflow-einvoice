@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service &amp; EULA — EUFlow E-Invoice (VeriStack Studio)</title>
+  <meta name="description" content="Terms of Service and End-User License Agreement for EUFlow E-Invoice on Shopify App Store, MIT open-source self-hosted deployments, and the client-side XRechnung XML Inspector.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="./favicon.svg" alt="" width="26" height="26">
+        </span>
+        <span class="brand-text">
+          <span>EUFlow <span class="brand-accent">E-Invoice</span></span>
+          <span class="brand-sub">EN 16931 · XRechnung 3.0.2 · VeriStack Studio</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav aria-label="Legal Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="./index.html">XML Inspector</a></li>
+          <li><a href="./privacy.html">Privacy</a></li>
+          <li><a href="./terms.html" aria-current="page">Terms</a></li>
+          <li><a href="./support.html">Support</a></li>
+          <li><a class="btn btn-secondary btn-sm" href="./index.html">Back to Home</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="legal-hero">
+      <div class="container">
+        <span class="eyebrow">Effective Date: December 26, 2026 · MIT Open-Core &amp; Shopify App Terms</span>
+        <h1>Terms of Service &amp; EULA</h1>
+        <p class="hero-lead">
+          Terms governing use of <strong>EUFlow E-Invoice</strong>, its Shopify Embedded App, and the browser-based
+          XRechnung 3.0.2 / EN 16931 XML Inspector provided by <strong>Nguyen Thanh Nhan (NGrey9 / VeriStack Studio)</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="legal-body">
+      <div class="container">
+        <article class="legal-card">
+          <h2>1. Dual-Distribution Licensing Clarity</h2>
+          <p>
+            EUFlow E-Invoice provides EN 16931 UN/CEFACT CII D16B XML generation and validation (XRechnung 3.0.2 &amp;
+            ZUGFeRD 2.3 / Factur-X PDF/A-3B), GoBD sequential ledgering, EU VIES validation, and DATEV EXTF v700 CSV
+            exports.
+          </p>
+          <ul>
+            <li><strong>Open-Source Self-Hosted Deployments (MIT License):</strong> The complete source code published at <a href="https://github.com/NGrey9/euflow-einvoice" target="_blank" rel="noopener noreferrer">https://github.com/NGrey9/euflow-einvoice</a> is licensed under the <strong>MIT License</strong>. Nothing in these Terms restricts your rights under the MIT License when self-hosting or modifying the code.</li>
+            <li><strong>Shopify App Store Subscriptions:</strong> Where installed as a managed app via the Shopify App Store, recurring billing (Free, Starter $14/month, Growth Flat $29/month with 7-day trial) is processed strictly through Shopify's Admin GraphQL Billing API and is additionally governed by Shopify's Terms of Service.</li>
+          </ul>
+
+          <h2>2. Zero-Gouging Quota &amp; Billing Policy</h2>
+          <p>
+            For Shopify App subscriptions, only finalized EN 16931 Invoices (<code>TypeCode 380</code>) and Credit Notes
+            (<code>TypeCode 381</code>) count toward monthly plan allowances. Cancelled orders, test orders, draft
+            orders, and voided checkouts are excluded from quota accounting (<code>counts_toward_quota = 0</code>).
+            You may downgrade or uninstall the app at any time from your Shopify Admin.
+          </p>
+
+          <h2>3. Tax, Legal &amp; Accounting Disclaimer</h2>
+          <p>
+            EUFlow E-Invoice is technical e-invoicing and accounting-export software. <strong>VeriStack Studio is not a
+            law firm, tax consultancy (<em>Steuerberatungskanzlei</em>), or certified public auditor.</strong>
+          </p>
+          <ul>
+            <li>You remain solely responsible for configuring accurate legal seller details (<code>BT-27..BT-43</code>), German <em>Steuernummer</em> / EU <em>USt-IdNr.</em>, SEPA IBAN/BIC, VAT rates, Kleinunternehmer § 19 UStG status, and DATEV <code>SKR03</code>/<code>SKR04</code> consultant/client numbers.</li>
+            <li>You must verify generated XRechnung/ZUGFeRD files, Reverse Charge tax classifications, and DATEV EXTF exports with your qualified German <em>Steuerberater</em> or EU tax advisor prior to filing statutory VAT returns.</li>
+            <li>The browser-based XML Inspector on this site performs structural, checksum, and cent-exact arithmetic verification in your browser; it does not replace official German KoSIT XRechnung Schematron certification where contractually mandated by public-sector buyers.</li>
+          </ul>
+
+          <h2>4. External Services &amp; Availability</h2>
+          <p>
+            Optional live VAT checks depend on the European Commission VIES API (<code>ec.europa.eu</code>). When VIES
+            is unavailable or times out, EUFlow applies a fail-safe compliance fallback and does not automatically grant
+            0% Reverse Charge or Intra-Community VAT exemptions.
+          </p>
+
+          <h2>5. Custom DACH B2B &amp; Managed Rollout Engagements</h2>
+          <p>
+            Fixed-scope B2B compliance audits, custom Shopify Plus ERP integrations, and managed deployments are
+            contracted separately under written statements of work through
+            <a href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>.
+          </p>
+
+          <h2>6. Warranty Disclaimer &amp; Limitation of Liability</h2>
+          <p>
+            THE SOFTWARE, BROWSER XML INSPECTOR, AND DOCUMENTATION ARE PROVIDED <strong>"AS IS"</strong>, WITHOUT
+            WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+            FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW,
+            THE TOTAL AGGREGATE LIABILITY OF NGUYEN THANH NHAN / VERISTACK STUDIO ARISING OUT OF OR RELATING TO EUFLOW
+            E-INVOICE SHALL NOT EXCEED THE FEES ACTUALLY PAID BY YOU FOR THE APP DURING THE TWELVE (12) MONTHS
+            IMMEDIATELY PRECEDING THE CLAIM (OR USD $0 FOR FREE, BROWSER INSPECTOR, OR SELF-HOSTED MIT USAGE).
+          </p>
+
+          <h2>7. AI-Assisted Engineering Transparency</h2>
+          <p>
+            EUFlow E-Invoice is architected and maintained under direct human oversight by Nguyen Thanh Nhan
+            (<code>NGrey9</code>) using AI-assisted software engineering tools and continuously validated by automated
+            EN 16931, PDF/A-3B, GoBD concurrency, VIES, DATEV, and Shopify E2E test suites.
+          </p>
+
+          <h2>8. Updates &amp; Contact</h2>
+          <p>
+            Material updates to these Terms are published on this page with an updated effective date and recorded in
+            Git commit history. Contact:
+          </p>
+          <p>
+            <strong>Nguyen Thanh Nhan (NGrey9) &mdash; VeriStack Studio</strong><br>
+            Email: <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a><br>
+            Repository: <a href="https://github.com/NGrey9/euflow-einvoice" target="_blank" rel="noopener noreferrer">https://github.com/NGrey9/euflow-einvoice</a><br>
+            Studio Contact: <a href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">https://ngrey9.github.io/veristack-studio/#contact</a>
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 <strong>Nguyen Thanh Nhan (NGrey9)</strong> · VeriStack Studio · MIT License</div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./support.html">Support</a>
+        <a href="https://github.com/NGrey9/euflow-einvoice" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

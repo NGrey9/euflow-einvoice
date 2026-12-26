@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — EUFlow E-Invoice (GDPR &amp; Shopify Protected Customer Data)</title>
+  <meta name="description" content="GDPR and Shopify Protected Customer Data Privacy Policy for EUFlow E-Invoice, maintained by Nguyen Thanh Nhan / VeriStack Studio (NGrey9).">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="./favicon.svg" alt="" width="26" height="26">
+        </span>
+        <span class="brand-text">
+          <span>EUFlow <span class="brand-accent">E-Invoice</span></span>
+          <span class="brand-sub">EN 16931 · XRechnung 3.0.2 · VeriStack Studio</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav aria-label="Legal Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="./index.html">XML Inspector</a></li>
+          <li><a href="./privacy.html" aria-current="page">Privacy</a></li>
+          <li><a href="./terms.html">Terms</a></li>
+          <li><a href="./support.html">Support</a></li>
+          <li><a class="btn btn-secondary btn-sm" href="./index.html">Back to Home</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="legal-hero">
+      <div class="container">
+        <span class="eyebrow">Effective Date: December 26, 2026 · GDPR &amp; Shopify Protected Customer Data</span>
+        <h1>Privacy Policy</h1>
+        <p class="hero-lead">
+          How <strong>EUFlow E-Invoice</strong> &mdash; maintained by <strong>Nguyen Thanh Nhan (NGrey9 / VeriStack Studio)</strong>
+          &mdash; processes Shopify merchant and customer billing data, executes mandatory GDPR webhooks, and operates
+          our zero-upload browser XML Inspector.
+        </p>
+      </div>
+    </section>
+
+    <section class="legal-body">
+      <div class="container">
+        <article class="legal-card">
+          <div class="callout">
+            <p>
+              <strong>Zero-Upload Browser Inspector &amp; Data Minimization:</strong> The interactive EN 16931 /
+              XRechnung 3.0.2 XML Inspector hosted on <code>https://ngrey9.github.io/euflow-einvoice/</code> runs 100%
+              locally inside your web browser. Zero invoice XML bytes, VAT IDs, or personal records are transmitted to
+              VeriStack Studio servers. This static site uses zero cookies, zero external CDNs, and zero analytics trackers.
+            </p>
+          </div>
+
+          <h2>1. Scope &amp; Data Controller vs. Data Processor Roles</h2>
+          <p>
+            This Privacy Policy covers both (a) the static documentation and client-side XRechnung XML Inspector at
+            <code>https://ngrey9.github.io/euflow-einvoice/</code>, and (b) the <strong>EUFlow E-Invoice</strong>
+            Shopify App (whether self-hosted under the MIT License or operated as a managed Shopify App Store deployment).
+          </p>
+          <ul>
+            <li><strong>Shopify Merchants (Data Controller):</strong> When EUFlow E-Invoice is installed on a Shopify store, the merchant acts as the GDPR Data Controller for customer order and invoicing records.</li>
+            <li><strong>Self-Hosted MIT Deployments:</strong> When you self-host EUFlow E-Invoice on your own infrastructure, VeriStack Studio receives zero merchant or customer data.</li>
+            <li><strong>Managed Shopify App Deployments (Data Processor):</strong> Where operated by VeriStack Studio, EUFlow E-Invoice processes Shopify Protected Customer Data strictly on the merchant's documented instructions to issue legally required EN 16931 invoices, Credit Notes (<code>TypeCode 381</code>), and DATEV accounting exports.</li>
+          </ul>
+
+          <h2>2. Shopify Protected Customer Data &amp; Least-Privilege Scopes</h2>
+          <p>
+            EUFlow E-Invoice requests only the minimum Shopify Admin API scopes declared in <code>shopify.app.toml</code>:
+          </p>
+          <ul>
+            <li><code>read_orders</code> &mdash; Read order line items, currency, discounts, shipping charges, tax lines, refund line items, and B2B order note attributes (such as EU VAT ID, BuyerReference / Leitweg-ID, and supply type) strictly to generate EN 16931 invoices and Credit Notes.</li>
+            <li><code>read_customers</code> &mdash; Read buyer legal/company name, billing postal address, and billing email address (<code>BT-44..BT-55</code> and <code>BT-49</code>) strictly required by German § 14 UStG and EN 16931 specifications.</li>
+            <li><code>read_merchant_managed_fulfillment_orders</code> &mdash; Determine delivery/performance dates (<code>BT-72</code>) required on European B2B tax invoices.</li>
+          </ul>
+          <p>
+            We do <strong>not</strong> access customer payment card numbers, Shopify Payments payout credentials,
+            storefront browsing histories, or unrelated marketing data. We never sell, rent, or use customer data for
+            advertising or AI model training.
+          </p>
+
+          <h2>3. Mandatory Shopify GDPR Compliance Webhooks</h2>
+          <p>
+            All incoming Shopify webhooks are cryptographically authenticated via raw-body
+            <code>X-Shopify-Hmac-Sha256</code> verification (<code>crypto.timingSafeEqual</code>), rejecting invalid
+            requests with HTTP <code>401</code>. EUFlow E-Invoice implements all mandatory Shopify lifecycle and GDPR
+            compliance endpoints:
+          </p>
+          <ul>
+            <li><code>customers/data_request</code> &mdash; Queries matching customer invoices and non-billable records for the requesting shop so the merchant can fulfill GDPR Art. 15 Subject Access Requests.</li>
+            <li><code>customers/redact</code> &mdash; Immediately purges customer emails and non-statutory draft/cancelled/test records while recording the statutory retention boundary for finalized tax invoices.</li>
+            <li><code>shop/redact</code> &mdash; Permanently revokes and purges shop access tokens, merchant configuration secrets, non-billable draft/cancelled/test order records, and transient caches following app uninstallation.</li>
+            <li><code>app/uninstalled</code> &mdash; Immediately marks the shop uninstalled and revokes stored Shopify OAuth access tokens.</li>
+          </ul>
+
+          <h2>4. Reconciling GDPR Erasure with German Statutory Retention (GoBD / AO § 147)</h2>
+          <p>
+            Under <strong>GDPR Art. 17(3)(b)</strong>, the right to erasure does not apply where processing is necessary
+            for compliance with a Union or Member State legal obligation. Under German commercial and tax law
+            (<strong>§ 147 Abgabenordnung (AO)</strong>, <strong>§ 257 HGB</strong>, and <strong>GoBD</strong>),
+            finalized tax invoices and credit notes must be archived immutably in sequential, tamper-evident form for
+            statutory retention periods (typically 8&ndash;10 years under German tax rules).
+          </p>
+          <p>
+            Accordingly, EUFlow E-Invoice enforces database-level immutability (SQLite <code>BEFORE UPDATE</code> /
+            <code>BEFORE DELETE</code> triggers and SHA-256 hash chaining) on finalized EN 16931 documents while purging
+            all non-statutory draft, cancelled, test, and credential records upon redaction requests.
+          </p>
+
+          <h2>5. Sub-Processors &amp; EU VIES External Requests</h2>
+          <ul>
+            <li><strong>European Commission VIES API (Optional):</strong> When <code>VIES_LIVE_ENABLED=true</code> and a cross-border EU B2B order includes a buyer VAT ID, EUFlow sends <em>only</em> the 2-letter EU country prefix and VAT number to the official European Commission VIES REST/SOAP service (<code>ec.europa.eu</code>) to verify Reverse Charge eligibility. Zero customer names, emails, addresses, or order amounts are sent to VIES.</li>
+            <li><strong>Shopify Platform:</strong> Subscription billing runs exclusively via Shopify Admin GraphQL Billing API (<code>appSubscriptionCreate</code>); no third-party payment gateway collects merchant card data.</li>
+          </ul>
+
+          <h2>6. Security Measures</h2>
+          <ul>
+            <li>Cryptographic HMAC SHA-256 verification on every Shopify business and GDPR webhook.</li>
+            <li>SQLite WAL durability with <code>synchronous=FULL</code>, GoBD immutability triggers, and SHA-256 audit chain verification.</li>
+            <li>Embedded Admin UI served with <code>Content-Security-Policy: frame-ancestors https://*.myshopify.com https://admin.shopify.com 'self';</code> and DOM-safe rendering with zero raw HTML sinks.</li>
+            <li>See our full <a href="https://github.com/NGrey9/euflow-einvoice/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security Policy (SECURITY.md)</a> for vulnerability disclosure SLAs.</li>
+          </ul>
+
+          <h2>7. Data Subject Rights &amp; Contact</h2>
+          <p>
+            If you are a Shopify shopper seeking access, correction, or erasure of order data, please contact the
+            Shopify merchant from whom you purchased. Merchants, Data Protection Officers, and visitors with privacy
+            inquiries or GDPR requests may contact the maintainer directly (response within five (5) business days):
+          </p>
+          <p>
+            <strong>Nguyen Thanh Nhan (NGrey9) &mdash; VeriStack Studio</strong><br>
+            Email: <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a><br>
+            Repository: <a href="https://github.com/NGrey9/euflow-einvoice" target="_blank" rel="noopener noreferrer">https://github.com/NGrey9/euflow-einvoice</a><br>
+            Studio Contact: <a href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">https://ngrey9.github.io/veristack-studio/#contact</a>
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 <strong>Nguyen Thanh Nhan (NGrey9)</strong> · VeriStack Studio · MIT License</div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./support.html">Support</a>
+        <a href="https://github.com/NGrey9/euflow-einvoice" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

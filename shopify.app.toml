@@ -1,0 +1,47 @@
+# Shopify App Configuration — EUFlow E-Invoice
+# Link your Shopify Partner App with: shopify app config link
+# Deploy webhooks and scopes with:   shopify app deploy
+client_id = ""
+name = "EUFlow E-Invoice"
+handle = "euflow-einvoice"
+application_url = "http://localhost:3456"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+dev_store_url = "demo-berlin-gmbh.myshopify.com"
+
+[access_scopes]
+# Least-privilege scopes required for B2B EN 16931 e-invoicing & refunds
+scopes = "read_orders,read_customers,read_merchant_managed_fulfillment_orders"
+
+[auth]
+# Replace with your deployed HTTPS origin (or run 'shopify app dev' to auto-update)
+redirect_urls = [
+  "http://localhost:3456/auth/callback",
+  "http://localhost:3456/api/auth/callback"
+]
+
+[webhooks]
+api_version = "2026-01"
+
+  [[webhooks.subscriptions]]
+  topics = [
+    "orders/create",
+    "orders/paid",
+    "refunds/create",
+    "app/uninstalled"
+  ]
+  uri = "/webhooks/shopify"
+
+  # Mandatory GDPR compliance webhooks (required for Shopify App Store review)
+  [[webhooks.subscriptions]]
+  compliance_topics = [
+    "customers/data_request",
+    "customers/redact",
+    "shop/redact"
+  ]
+  uri = "/webhooks/compliance"
+
+[pos]
+embedded = false

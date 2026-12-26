@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support &amp; SLA — EUFlow E-Invoice (VeriStack Studio)</title>
+  <meta name="description" content="Official Shopify App Store support channels, response time SLAs, EN 16931 / DATEV troubleshooting guide, and DACH B2B rollout contact for EUFlow E-Invoice.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="./favicon.svg" alt="" width="26" height="26">
+        </span>
+        <span class="brand-text">
+          <span>EUFlow <span class="brand-accent">E-Invoice</span></span>
+          <span class="brand-sub">EN 16931 · XRechnung 3.0.2 · VeriStack Studio</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav aria-label="Support Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="./index.html">XML Inspector</a></li>
+          <li><a href="./privacy.html">Privacy</a></li>
+          <li><a href="./terms.html">Terms</a></li>
+          <li><a href="./support.html" aria-current="page">Support</a></li>
+          <li><a class="btn btn-secondary btn-sm" href="./index.html">Back to Home</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="legal-hero">
+      <div class="container">
+        <span class="eyebrow">Direct Maintainer Support · Mon&ndash;Fri 09:00&ndash;18:00 ICT (UTC+7)</span>
+        <h1>Support &amp; Service Level Targets</h1>
+        <p class="hero-lead">
+          Official support channels, response targets, and EN 16931 / Shopify troubleshooting guidance for
+          <strong>EUFlow E-Invoice</strong>, maintained by <strong>Nguyen Thanh Nhan (NGrey9 / VeriStack Studio)</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="legal-body">
+      <div class="container">
+        <article class="legal-card">
+          <h2>1. Official Support Channels</h2>
+          <ul>
+            <li><strong>Merchant &amp; Technical Support Email (Primary):</strong> <a href="mailto:nguyennhanqng123@gmail.com?subject=%5BEUFlow%20E-Invoice%20Support%5D">nguyennhanqng123@gmail.com</a> (subject prefix: <code>[EUFlow E-Invoice Support]</code>).</li>
+            <li><strong>Public Bug Reports &amp; Feature Requests:</strong> <a href="https://github.com/NGrey9/euflow-einvoice/issues" target="_blank" rel="noopener noreferrer">https://github.com/NGrey9/euflow-einvoice/issues</a></li>
+            <li><strong>Private Security Vulnerability Reports:</strong> <a href="https://github.com/NGrey9/euflow-einvoice/security/advisories/new" target="_blank" rel="noopener noreferrer">GitHub Security Advisories</a> or <a href="mailto:nguyennhanqng123@gmail.com?subject=%5BEUFlow%20E-Invoice%20Security%5D">nguyennhanqng123@gmail.com</a>.</li>
+            <li><strong>DACH B2B Advisory &amp; Managed Shopify Rollouts:</strong> <a href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">https://ngrey9.github.io/veristack-studio/#contact</a></li>
+          </ul>
+
+          <h2>2. Support Hours &amp; Response SLA Targets</h2>
+          <p>
+            Standard support hours are <strong>Monday through Friday, 09:00&ndash;18:00 ICT (UTC+7)</strong>, excluding
+            public holidays.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Severity Level</th>
+                  <th>Scope / Examples</th>
+                  <th>Initial Response Target</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Severity 1 · Critical / Security</strong></td>
+                  <td>Shopify webhook outage, HMAC verification failure, GoBD hash chain alert, or confirmed vulnerability</td>
+                  <td>Within <strong>24 hours</strong> (security ack &le; 48h; critical patch target 24&ndash;72h)</td>
+                </tr>
+                <tr>
+                  <td><strong>Severity 2 · Compliance Defect</strong></td>
+                  <td>XRechnung / ZUGFeRD validation failure, Credit Note 381 math error, or DATEV EXTF import mismatch</td>
+                  <td>Within <strong>1&ndash;2 business days</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Severity 3 · General Support</strong></td>
+                  <td>Shopify setup, Leitweg-ID / VAT ID configuration, SKR03/SKR04 account mapping, or billing tier questions</td>
+                  <td>Within <strong>3 business days</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Severity 4 · Enhancement</strong></td>
+                  <td>Additional EU country templates, ERP webhooks, or feature proposals</td>
+                  <td>Triaged on GitHub Issues within <strong>5 business days</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>3. Fast Troubleshooting Checklist</h2>
+          <ol>
+            <li><strong>Shopify Webhook HTTP 401:</strong> Confirm <code>SHOPIFY_API_SECRET</code> matches the Client Secret in Shopify Partner Dashboard and that reverse proxies forward the raw JSON body unmodified.</li>
+            <li><strong>Leitweg-ID Rejection (<code>BR-DE-15-LEITWEG</code>):</strong> Paste your XML into our local <a href="./index.html#inspector">Browser XML Inspector</a> to verify the 2-digit KoSIT ISO 7064 Mod 97-10 check digits.</li>
+            <li><strong>Reverse Charge (<code>AE</code>) Falling Back to Domestic VAT:</strong> Verify both Seller (<code>BT-31</code>) and Buyer (<code>BT-48</code>) EU VAT IDs are present, valid for distinct EU countries, and that European Commission VIES is reachable when <code>VIES_LIVE_ENABLED=true</code>.</li>
+            <li><strong>DATEV EXTF Blocked with HTTP 403:</strong> Verify the shop's active plan is <code>Growth Flat</code> (or a Shopify Dev Store).</li>
+          </ol>
+
+          <div class="callout">
+            <p>
+              <strong>Privacy Reminder:</strong> Never attach Shopify API secrets, OAuth tokens, or unredacted customer
+              tax invoices to public GitHub issues or support emails. Always redact personal names/emails or test first
+              in the <a href="./index.html#inspector">zero-upload local XML Inspector</a>.
+            </p>
+          </div>
+
+          <h2>4. Maintainer Contact</h2>
+          <p>
+            <strong>Nguyen Thanh Nhan (NGrey9) &mdash; VeriStack Studio</strong><br>
+            Support Email: <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a><br>
+            Studio Contact: <a href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">https://ngrey9.github.io/veristack-studio/#contact</a><br>
+            GitHub Repository: <a href="https://github.com/NGrey9/euflow-einvoice" target="_blank" rel="noopener noreferrer">https://github.com/NGrey9/euflow-einvoice</a>
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 <strong>Nguyen Thanh Nhan (NGrey9)</strong> · VeriStack Studio · MIT License</div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./support.html">Support</a>
+        <a href="https://github.com/NGrey9/euflow-einvoice" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
