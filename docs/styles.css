@@ -975,6 +975,31 @@ code {
   color: var(--muted);
 }
 
+.pro-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.pro-card .check-list {
+  flex: 1 1 auto;
+  margin-bottom: 1.15rem;
+}
+
+.pro-card-cta {
+  width: 100%;
+}
+
+.pro-sha-note {
+  margin-top: 1.15rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--subtle);
+  overflow-wrap: anywhere;
+}
+
 .code-block {
   background: var(--surface-code);
   border: 1px solid var(--border);

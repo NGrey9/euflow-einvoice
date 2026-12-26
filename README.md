@@ -6,9 +6,12 @@
 [![Node.js >=24](https://img.shields.io/badge/Node.js-%3E%3D24.0.0-38bdf8.svg)](https://nodejs.org/)
 [![Standard: EN 16931](https://img.shields.io/badge/EN%2016931-XRechnung%203.0.2%20%7C%20ZUGFeRD%202.3-0f766e.svg)](https://ngrey9.github.io/euflow-einvoice/)
 
-> **Live v1.1.0 XRechnung 3.0.2 & UBL 2.1 Compliance Workbench (Zero Server Upload · Strict CSP):**
+> **Live v1.1.1 XRechnung 3.0.2 & UBL 2.1 Compliance Workbench (Zero Server Upload · Strict CSP):**
 > **[https://ngrey9.github.io/euflow-einvoice/](https://ngrey9.github.io/euflow-einvoice/)**
 > Validate UN/CEFACT CII D16B and OASIS UBL 2.1 invoices directly inside your browser across 3 German/EU enterprise presets (Valid XRechnung 3.0.2, Broken Legacy ERP catching `BR-DE-15`/`BR-CO-10`/`BR-S-08`/`BR-DE-17`, and Cross-Border Reverse-Charge `AE`), preview deterministic **Auto-Fix XML Diffs**, and export **Executive Audit Reports (JSON & Printable HTML)** with **zero bytes uploaded to any server**.
+>
+> **Commercial Pro Pack (Live USD Checkout via Polar.sh Merchant of Record):**
+> **[Solo Pro (`$49` one-time)](https://buy.polar.sh/polar_cl_Ecg7jBMaMuCuO8c88FbUi8gv3fRfF7Ih168TK2LUhVG)** · **[Team & ERP (`$149` one-time)](https://buy.polar.sh/polar_cl_hSkScguYzT1T7E9G771Du2MqtoK9DiWVBnffI1geyzY)** — Instant **License Key** + **`euflow-einvoice-pro-v1.0.0.zip`** (`223,359 B`, SHA-256 `ccb4fcfa9fb575528d61eb6ad9eeb46797858916c55a31e61e52f91c7d5bc1c2`) & **`.sha256`** delivery (kept strictly separate from this public MIT repository).
 
 ---
 
@@ -160,6 +163,16 @@ euflow-einvoice/
     ├── favicon.svg
     └── .nojekyll
 ```
+
+---
+
+## Commercial Pro Pack (Live Polar.sh USD Checkout)
+
+The complete EUFlow E-Invoice engine, GoBD WAL ledger, DATEV EXTF exporter, Shopify app, and offline browser workbench in this repository are free and open-source under the **MIT License**. For engineering teams and ERP integrators deploying ahead of **January 1, 2027**, the **Commercial Pro Pack** is available with instant USD checkout via **Polar.sh** (Merchant of Record):
+
+- **EUFlow Solo Pro (`$49 USD` one-time via Polar.sh MoR):** [Buy Solo Pro — $49 USD on Polar.sh](https://buy.polar.sh/polar_cl_Ecg7jBMaMuCuO8c88FbUi8gv3fRfF7Ih168TK2LUhVG) — Instant **License Key** + deterministic **`euflow-einvoice-pro-v1.0.0.zip`** (`223,359 B`) & **`.sha256`** download (Germany `01/01/2027` § 14 UStG XRechnung playbook, zero-dependency `BigInt` cent-exact `erp-csv-to-xrechnung-mapper.mjs` CLI + multi-line ERP CSV fixture, and GoBD 8–10 year archiving & DATEV handover checklist).
+- **EUFlow Team & ERP (`$149 USD` one-time, unlimited org seats, via Polar.sh MoR):** [Buy Team & ERP — $149 USD on Polar.sh](https://buy.polar.sh/polar_cl_hSkScguYzT1T7E9G771Du2MqtoK9DiWVBnffI1geyzY) — Instant organization **License Key** + **`euflow-einvoice-pro-v1.0.0.zip`** (`223,359 B`) & **`.sha256`**, pinned-SHA GitHub Actions XRechnung CI compliance gate (`xrechnung-ci-gate.yml`), multi-entity ERP CSV-to-CII mapper workflows, full playbook/checklists, and global VAT/GST invoice.
+- **Commercial Archive Integrity & Zero-Leak Separation (`euflow-einvoice-pro-v1.0.0.zip`):** Paid Pro Pack templates and playbooks are delivered exclusively via Polar.sh File Download Benefit (never bundled inside this public MIT repository). Verify your downloaded archive offline against SHA-256 `ccb4fcfa9fb575528d61eb6ad9eeb46797858916c55a31e61e52f91c7d5bc1c2` (`223,359 B`). Covered by VeriStack Studio's [14-Day Refund Policy](https://ngrey9.github.io/veristack-studio/refund.html).
 
 ---
 

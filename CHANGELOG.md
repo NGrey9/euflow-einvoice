@@ -5,6 +5,12 @@ All notable changes to **EUFlow E-Invoice** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-26
+
+### Added
+- Wired live **Polar.sh** Merchant of Record USD checkout links into `docs/index.html` and `README.md` for **EUFlow Solo Pro (`$49` one-time)** and **EUFlow Team & ERP (`$149` one-time)** with instant **License Key** + **`euflow-einvoice-pro-v1.0.0.zip`** (`223,359 B`, SHA-256 `ccb4fcfa9fb575528d61eb6ad9eeb46797858916c55a31e61e52f91c7d5bc1c2`) & **`.sha256`** delivery (kept strictly separate from the public MIT repository).
+- Updated `tests/verify-repo.test.mjs` and added `tests/playwright-subpath-audit.py` (`/euflow-einvoice/` Desktop `1440x900` & Mobile `390x844` + active XSS probe) enforcing exact `2/2` live Polar.sh checkout links, Strict CSP `connect-src 'none'`, and `0` `pro-pack/` leakage.
+
 ## [1.1.0] - 2026-12-26
 
 ### Added

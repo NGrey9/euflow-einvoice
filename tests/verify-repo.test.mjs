@@ -14,6 +14,14 @@ const DOCS_DIR = path.join(ROOT, 'docs');
 const HTML_FILES = ['index.html', 'privacy.html', 'terms.html', 'support.html'];
 const ALL_DOCS_FILES = [...HTML_FILES, 'styles.css', 'app.js', 'favicon.svg'];
 
+const POLAR_EUFLOW_SOLO =
+  'https://buy.polar.sh/polar_cl_Ecg7jBMaMuCuO8c88FbUi8gv3fRfF7Ih168TK2LUhVG';
+const POLAR_EUFLOW_TEAM =
+  'https://buy.polar.sh/polar_cl_hSkScguYzT1T7E9G771Du2MqtoK9DiWVBnffI1geyzY';
+const ALLOWED_POLAR_URLS = new Set([POLAR_EUFLOW_SOLO, POLAR_EUFLOW_TEAM]);
+const EXPECTED_PRO_ZIP_SHA256 =
+  'ccb4fcfa9fb575528d61eb6ad9eeb46797858916c55a31e61e52f91c7d5bc1c2';
+
 const VOID_TAGS = new Set([
   'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
   'link', 'meta', 'param', 'source', 'track', 'wbr'
@@ -204,7 +212,6 @@ test('All 4 docs/ HTML pages have balanced tags, zero broken links, and GitHub P
     ['example', 'com'].join('.'),
     ['euflow', 'example', 'com'].join('.'),
     ['yourstudio', 'com'].join('.'),
-    ['buy', 'polar', 'sh'].join('.'),
     ['polar', 'sh'].join('.')
   ]);
 
@@ -223,6 +230,12 @@ test('All 4 docs/ HTML pages have balanced tags, zero broken links, and GitHub P
 
       if (value.startsWith('https://')) {
         const u = new URL(value);
+        if (u.hostname === 'buy.polar.sh') {
+          assert.ok(
+            ALLOWED_POLAR_URLS.has(value),
+            `docs/${file}: unauthorized Polar.sh checkout URL ${value}`
+          );
+        }
         assert.ok(!disallowedHosts.has(u.hostname), `docs/${file}: unowned or disallowed host in ${attr}="${value}"`);
         continue;
       }
@@ -309,7 +322,9 @@ test('Zero raw HTML sinks, inline handlers/styles, external CDNs, trackers, or f
   }
 });
 
-test('Repository hygiene: zero local paths, placeholders, unowned domains, fake Polar URLs, or GH013 secrets', () => {
+test('Repository hygiene: zero local paths, placeholders, unowned domains, unauthorized Polar URLs, pro-pack leaks, or GH013 secrets', () => {
+  assert.equal(fs.existsSync(path.join(ROOT, 'pro-pack')), false, 'Commercial pro-pack/ must never leak into public MIT repo');
+
   const files = listFilesRecursive(ROOT);
   const forbiddenPatterns = [
     new RegExp(['Make', 'Moneyv2'].join(''), 'i'),
@@ -321,8 +336,6 @@ test('Repository hygiene: zero local paths, placeholders, unowned domains, fake 
     new RegExp('\\b' + ['FIX', 'ME'].join('') + '\\b'),
     new RegExp('\\b' + ['T', 'BD'].join('') + '\\b'),
     new RegExp(['example', '\\.com'].join(''), 'i'),
-    new RegExp(['buy\\.', 'polar\\.sh'].join(''), 'i'),
-    new RegExp(['polar', '_cl_'].join(''), 'i'),
     new RegExp(['sh', 'pat_'].join('') + '[A-Za-z0-9_]+'),
     new RegExp(['sh', 'pss_'].join('') + '[A-Za-z0-9_]+'),
     new RegExp(['sh', 'pca_'].join('') + '[A-Za-z0-9_]+'),
@@ -333,14 +346,33 @@ test('Repository hygiene: zero local paths, placeholders, unowned domains, fake 
     new RegExp(['Verifier', ' Audit #'].join(''), 'i')
   ];
 
+  const polarUrlRe = /https:\/\/buy\.polar\.sh\/[A-Za-z0-9_-]+/g;
   for (const fullPath of files) {
+    assert.ok(!fullPath.toLowerCase().endsWith('.zip'), `ZIP archive must not leak into public MIT repo: ${fullPath}`);
     if (path.basename(fullPath) === 'package-lock.json') continue;
     const content = fs.readFileSync(fullPath, 'utf8');
     const rel = path.relative(ROOT, fullPath);
     for (const pat of forbiddenPatterns) {
       assert.doesNotMatch(content, pat, `${rel}: matched forbidden hygiene pattern ${pat}`);
     }
+    for (const m of content.matchAll(polarUrlRe)) {
+      assert.ok(
+        ALLOWED_POLAR_URLS.has(m[0]),
+        `${rel}: unauthorized Polar.sh checkout URL "${m[0]}" found`
+      );
+    }
   }
+
+  const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  const readmeMd = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+  const indexPolarSet = new Set([...indexHtml.matchAll(polarUrlRe)].map((m) => m[0]));
+  const readmePolarSet = new Set([...readmeMd.matchAll(polarUrlRe)].map((m) => m[0]));
+  assert.deepEqual(indexPolarSet, ALLOWED_POLAR_URLS, 'docs/index.html must contain exact 2/2 live Polar.sh checkout links');
+  assert.deepEqual(readmePolarSet, ALLOWED_POLAR_URLS, 'README.md must contain exact 2/2 live Polar.sh checkout links');
+  assert.ok(indexHtml.includes(EXPECTED_PRO_ZIP_SHA256), 'docs/index.html missing pinned euflow-einvoice-pro-v1.0.0.zip SHA-256');
+  assert.ok(readmeMd.includes(EXPECTED_PRO_ZIP_SHA256), 'README.md missing pinned euflow-einvoice-pro-v1.0.0.zip SHA-256');
+  assert.ok(indexHtml.includes('euflow-einvoice-pro-v1.0.0.zip'), 'docs/index.html missing Pro ZIP filename');
+  assert.ok(indexHtml.includes('223,359 B'), 'docs/index.html missing Pro ZIP byte size');
 
   const license = fs.readFileSync(path.join(ROOT, 'LICENSE'), 'utf8');
   assert.ok(license.includes('MIT License'), 'LICENSE missing MIT header');
