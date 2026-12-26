@@ -160,17 +160,45 @@ test('All 4 docs/ HTML pages have balanced tags, zero broken links, and GitHub P
   for (const hookId of [
     'xml-input',
     'xml-byte-count',
+    'xml-syntax-badge',
     'xml-file-input',
     'btn-sample-380',
+    'btn-sample-broken-erp',
+    'btn-sample-reverse-charge',
     'btn-sample-381',
+    'btn-sample-ubl',
     'btn-validate-xml',
     'btn-clear-xml',
+    'btn-apply-autofix',
+    'btn-export-json',
+    'btn-export-html',
+    'btn-copy-fixed-xml',
+    'export-feedback',
     'inspector-verdict',
     'inspector-summary',
+    'autofix-panel',
+    'diag-filter-all',
+    'diag-filter-fail',
+    'diag-filter-pass',
     'inspector-diagnostics-body'
   ]) {
     assert.ok(indexIds.has(hookId), `docs/index.html: missing inspector hook #${hookId}`);
   }
+
+  for (const file of HTML_FILES) {
+    const html = fs.readFileSync(path.join(DOCS_DIR, file), 'utf8');
+    assert.match(
+      html,
+      /<meta\s+http-equiv="Content-Security-Policy"\s+content="default-src 'none'; script-src 'self'; style-src 'self';/i,
+      `docs/${file}: missing Strict CSP meta tag`
+    );
+  }
+
+  const indexHtmlCta = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  assert.ok(
+    indexHtmlCta.includes('https://ngrey9.github.io/veristack-studio/#services'),
+    'docs/index.html: missing VeriStack Studio #services Readiness Sprint CTA'
+  );
 
   const disallowedHosts = new Set([
     ['example', 'com'].join('.'),
@@ -395,4 +423,61 @@ test('docs/app.js Client-Side XRechnung 3.0.2 / EN 16931 Inspector validates sam
     assert.equal(coreValidator.validateCiiXml(inspector.SAMPLE_INVOICE_380_XML).valid, true);
     assert.equal(coreValidator.validateCiiXml(inspector.SAMPLE_CREDIT_NOTE_381_XML).valid, true);
   }
+});
+
+test('docs/app.js v1.1.0 Workbench validates all 3 enterprise presets, UBL 2.1, Auto-Fix Diffs, and XSS-safe Audit Reports', () => {
+  const wb = loadBrowserInspector();
+  assert.equal(wb.WORKBENCH_VERSION, '1.1.0');
+
+  // Preset 1: Valid XRechnung 3.0.2 -> 100/100, 0 errors, no patches needed
+  const p1 = wb.inspectInvoiceXml(wb.SAMPLE_INVOICE_380_XML);
+  assert.equal(p1.valid, true);
+  assert.equal(p1.complianceScore, 100);
+  assert.equal(p1.errors.length, 0);
+  assert.equal(p1.remediationPlan.available, false);
+
+  // Preset 2: Broken Legacy ERP Invoice -> catches BR-DE-15, BR-CO-10, BR-S-08, BR-CO-17, BR-DE-17
+  const p2 = wb.inspectInvoiceXml(wb.SAMPLE_BROKEN_LEGACY_ERP_XML);
+  assert.equal(p2.valid, false);
+  const p2Codes = new Set(p2.errors.map((e) => e.code));
+  for (const expectedRule of ['BR-DE-15', 'BR-CO-10', 'BR-S-08', 'BR-CO-17', 'BR-DE-17']) {
+    assert.ok(p2Codes.has(expectedRule), `Preset 2 must catch ${expectedRule}; got ${[...p2Codes].join(', ')}`);
+  }
+  assert.equal(p2.remediationPlan.available, true);
+  assert.ok(p2.remediationPlan.patchCount >= 4);
+  const p2Fixed = wb.inspectInvoiceXml(p2.remediationPlan.patchedXml);
+  assert.equal(p2Fixed.valid, true, `Auto-Fixed Preset 2 should pass 100%: ${JSON.stringify(p2Fixed.errors)}`);
+  assert.equal(p2Fixed.complianceScore, 100);
+
+  // Preset 3: Defective Cross-Border Reverse-Charge AE -> catches BR-AE-02 & BR-AE-10, auto-fixes to PASS
+  const p3 = wb.inspectInvoiceXml(wb.SAMPLE_REVERSE_CHARGE_DEFECTIVE_XML);
+  assert.equal(p3.valid, false);
+  const p3Codes = new Set(p3.errors.map((e) => e.code));
+  assert.ok(p3Codes.has('BR-AE-02'), 'Preset 3 must catch missing Buyer VAT ID (BR-AE-02)');
+  assert.ok(p3Codes.has('BR-AE-10'), 'Preset 3 must catch missing Reverse Charge exemption reason (BR-AE-10)');
+  assert.equal(p3.remediationPlan.available, true);
+  const p3Fixed = wb.inspectInvoiceXml(p3.remediationPlan.patchedXml);
+  assert.equal(p3Fixed.valid, true, `Auto-Fixed Preset 3 should pass 100%: ${JSON.stringify(p3Fixed.errors)}`);
+
+  // OASIS UBL 2.1 XRechnung 3.0.2 validation
+  const ubl = wb.inspectInvoiceXml(wb.SAMPLE_UBL_21_INVOICE_XML);
+  assert.equal(ubl.valid, true, `UBL 2.1 sample should pass: ${JSON.stringify(ubl.errors)}`);
+  assert.equal(ubl.syntax, 'UBL_2_1');
+  assert.equal(ubl.summary.profile, 'XRECHNUNG_3_0');
+  assert.equal(ubl.summary.totals.grandTotal, '1428.00');
+
+  // Executive Audit Report (JSON + Printable HTML) escapes XSS payloads completely
+  const xssPayload = wb.SAMPLE_BROKEN_LEGACY_ERP_XML.replace(
+    'ERP-2026-08914',
+    'ERP-&lt;img src=x onerror=window.__xss=1&gt;'
+  );
+  const xssRes = wb.inspectInvoiceXml(xssPayload);
+  const reportJson = wb.buildAuditReportJson(xssRes, '2026-12-26T00:00:00.000Z');
+  assert.equal(reportJson.version, '1.1.0');
+  assert.equal(reportJson.advisory.url, 'https://ngrey9.github.io/veristack-studio/#services');
+
+  const reportHtml = wb.buildAuditReportHtml(xssRes, '2026-12-26T00:00:00.000Z');
+  assert.ok(!reportHtml.includes('<img src=x'), 'Printable HTML report must escape <img tags');
+  assert.ok(reportHtml.includes('&lt;img src=x onerror=window.__xss=1&gt;'), 'Escaped XSS payload should render as inert text');
+  assert.ok(reportHtml.includes("default-src 'none'"), 'Printable HTML report must embed strict CSP');
 });

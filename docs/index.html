@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EUFlow E-Invoice — EN 16931 / XRechnung 3.0.2 / ZUGFeRD 2.3 Inspector &amp; Shopify App</title>
-  <meta name="description" content="Open-core MIT EN 16931 (XRechnung 3.0.2 &amp; ZUGFeRD 2.3 PDF/A-3), GoBD immutable ledger, DATEV EXTF v700, EU VIES Reverse Charge Shopify App, and zero-upload client-side XRechnung XML Inspector.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';">
+  <title>EUFlow E-Invoice v1.1.0 — XRechnung 3.0.2 &amp; UBL 2.1 Live Compliance Workbench</title>
+  <meta name="description" content="Zero-install client-side XRechnung 3.0.2 &amp; UBL 2.1 Live Compliance Workbench with EN 16931 / KoSIT diagnostics, Auto-Fix XML Diff Preview, Executive Audit Reports, GoBD WAL Ledger, EU VIES Reverse Charge &amp; DATEV EXTF v700.">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -19,7 +20,7 @@
         </span>
         <span class="brand-text">
           <span>EUFlow <span class="brand-accent">E-Invoice</span></span>
-          <span class="brand-sub">EN 16931 · XRechnung 3.0.2 · VeriStack Studio</span>
+          <span class="brand-sub">v1.1.0 · XRechnung 3.0.2 &amp; UBL 2.1 · VeriStack Studio</span>
         </span>
       </a>
 
@@ -29,10 +30,10 @@
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links" id="primary-nav">
-          <li><a href="#inspector">XML Inspector</a></li>
+          <li><a href="#inspector">Live Workbench</a></li>
           <li><a href="#architecture">Engine</a></li>
           <li><a href="#shopify-plans">Shopify App</a></li>
-          <li><a href="#advisory">DACH Rollout</a></li>
+          <li><a href="#advisory">Readiness Sprint</a></li>
           <li><a href="./privacy.html">Privacy</a></li>
           <li><a href="./terms.html">Terms</a></li>
           <li><a href="./support.html">Support</a></li>
@@ -45,41 +46,42 @@
   <main id="main-content">
     <section class="hero">
       <div class="container">
-        <span class="eyebrow eyebrow-warn">Germany B2B E-Rechnung Mandate · Mandatory Issuance Starts January 1, 2027</span>
-        <h1>EN 16931 XRechnung 3.0.2 &amp; ZUGFeRD 2.3 Engine for EU B2B &amp; Shopify</h1>
+        <span class="eyebrow eyebrow-warn">Germany B2B E-Rechnung Mandate · Mandatory Issuance Starts January 1, 2027 (&gt;&euro;800k Revenue)</span>
+        <h1>XRechnung 3.0.2 &amp; UBL 2.1 Live Compliance Workbench &amp; Remediation Studio</h1>
         <p class="hero-lead">
           Open-core MIT TypeScript compliance engine and Shopify Embedded App generating cent-exact UN/CEFACT CII D16B
-          XML, hybrid PDF/A-3B invoices, gapless GoBD SHA-256 ledgers, EU VIES Reverse Charge classifications, and
-          German <em>Steuerberater</em> DATEV EXTF v700 exports. Test any XRechnung XML below &mdash; 100% inside your
-          browser with zero server uploads.
+          &amp; ZUGFeRD 2.3 PDF/A-3B invoices, gapless GoBD SHA-256 ledgers, EU VIES Reverse Charge classifications, and
+          German <em>Steuerberater</em> DATEV EXTF v700 exports. Audit real CII D16B or UBL 2.1 invoices below with
+          deterministic <strong>Auto-Fix XML Diffs</strong> &amp; <strong>Executive Audit Reports</strong> &mdash; 100%
+          offline in your browser with zero server uploads.
         </p>
 
         <div class="cta-row">
-          <a class="btn btn-primary" href="#inspector">Launch Browser XML Inspector</a>
+          <a class="btn btn-primary" href="#inspector">Launch Live EN 16931 Workbench</a>
+          <a class="btn btn-sky" href="https://ngrey9.github.io/veristack-studio/#services" target="_blank" rel="noopener noreferrer">Book EU E-Invoicing Readiness Sprint</a>
           <a class="btn btn-secondary" href="https://github.com/NGrey9/euflow-einvoice" target="_blank" rel="noopener noreferrer">View MIT Source on GitHub</a>
-          <a class="btn btn-sky" href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">Book DACH B2B Rollout</a>
         </div>
 
         <div class="stat-strip">
           <div class="stat-card">
             <div class="stat-label">Germany B2B Deadline</div>
             <div class="stat-value tabular">2027-01-01</div>
-            <div class="stat-note">Wachstumschancengesetz (&gt;&euro;800k)</div>
+            <div class="stat-note">Wachstumschancengesetz (&sect; 14 UStG)</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">XML Profiles</div>
-            <div class="stat-value">XRechnung 3.0.2</div>
-            <div class="stat-note">+ ZUGFeRD 2.3 / Factur-X PDF/A-3B</div>
+            <div class="stat-label">Dual XML Syntaxes</div>
+            <div class="stat-value">CII D16B + UBL 2.1</div>
+            <div class="stat-note">XRechnung 3.0.2 · ZUGFeRD 2.3 · PEPPOL</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">Ledger &amp; Accounting</div>
-            <div class="stat-value">GoBD + DATEV</div>
-            <div class="stat-note">SQLite WAL SHA-256 · SKR03 / SKR04</div>
+            <div class="stat-label">Remediation Studio</div>
+            <div class="stat-value">Auto-Fix + Reports</div>
+            <div class="stat-note">XML Tag Diffs · JSON &amp; Printable HTML</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">Inspector Privacy</div>
-            <div class="stat-value">0 Bytes Uploaded</div>
-            <div class="stat-note">100% Local Browser DOMParser</div>
+            <div class="stat-label">Zero-Upload Privacy</div>
+            <div class="stat-value">0 Bytes Sent</div>
+            <div class="stat-note">Strict CSP · 100% Local Browser Engine</div>
           </div>
         </div>
       </div>
@@ -88,79 +90,142 @@
     <section class="section" id="inspector">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">100% Client-Side Execution · Zero Invoice Data Leaves Your Browser</span>
-          <h2>Interactive XRechnung 3.0.2 &amp; EN 16931 CII XML Inspector</h2>
+          <span class="eyebrow">v1.1.0 Interactive Browser Studio · Zero CDN · Strict CSP · Zero Uploads</span>
+          <h2>XRechnung 3.0.2 &amp; UBL 2.1 Live Compliance Workbench</h2>
           <p>
-            Load a 1-click sample invoice (<code>TypeCode 380</code>) or cross-border EU Reverse Charge credit note
-            (<code>TypeCode 381</code>), paste your own UN/CEFACT CII D16B XML, or open a local <code>.xml</code>
-            file. Inspects XSD sequence order, KoSIT Leitweg-ID ISO 7064 Mod 97-10, EU-27 VAT IDs, <code>BT-10</code>,
-            Reverse Charge <code>AE</code>/<code>K</code>, SEPA IBAN Mod-97, and cent-exact integer monetary totals.
+            Select one of <strong>3 realistic German &amp; EU B2B enterprise presets</strong> below &mdash; or paste your
+            own UN/CEFACT CII D16B / OASIS UBL 2.1 XML &mdash; to inspect EN 16931 &amp; KoSIT rules
+            (<code>BR-DE-15</code>, <code>BR-DE-17</code>, <code>BR-CO-10..17</code>, <code>BR-S-08</code>,
+            <code>BR-AE-02/10</code>), preview exact <strong>Auto-Fix XML tag patches</strong>, and download an
+            <strong>Executive Audit Report</strong> in JSON or XSS-safe printable HTML.
           </p>
         </div>
 
         <div class="inspector-shell">
           <div class="inspector-top">
             <div>
-              <h3 class="inspector-title">Local UN/CEFACT CII D16B Validator</h3>
+              <h3 class="inspector-title">Local EN 16931 Validator &amp; Remediation Workbench</h3>
               <p class="inspector-sub">
-                Try editing <code>GrandTotalAmount</code> by <code>0.01</code>, changing Leitweg-ID digits
-                <code>-06</code> to <code>-99</code>, or removing Buyer VAT ID on Sample 381 to test live failure detection.
+                Start with Preset 2 (Broken Legacy ERP) or Preset 3 (Defective Reverse Charge) to see live Germany 2027
+                rejection diagnostics, then click <strong>Apply Auto-Fix Patch</strong> to remediate to 100% PASS.
               </p>
             </div>
-            <span class="badge badge-pass">Offline Browser Engine · Zero Network Calls</span>
+            <div class="inspector-badges">
+              <span class="badge badge-info" id="xml-syntax-badge">UN/CEFACT CII D16B</span>
+              <span class="badge badge-pass">Offline · 0 Network Calls</span>
+            </div>
+          </div>
+
+          <div class="preset-grid" role="group" aria-label="German and EU Enterprise Invoice Presets">
+            <button type="button" class="preset-btn is-active" id="btn-sample-380" aria-pressed="true">
+              <span class="preset-btn-top">
+                <span class="preset-num">Preset 1</span>
+                <span class="badge badge-pass">PASS 100%</span>
+              </span>
+              <strong>Valid XRechnung 3.0.2</strong>
+              <small>0 errors · KoSIT Leitweg-ID Mod 97-10 · 19%/7% VAT · SEPA IBAN</small>
+            </button>
+
+            <button type="button" class="preset-btn" id="btn-sample-broken-erp" aria-pressed="false">
+              <span class="preset-btn-top">
+                <span class="preset-num">Preset 2</span>
+                <span class="badge badge-fail">FAIL · ERP FAULTS</span>
+              </span>
+              <strong>Broken Legacy ERP Invoice</strong>
+              <small>Triggers BR-DE-15, BR-CO-10, BR-S-08 (19% VAT) &amp; BR-DE-17</small>
+            </button>
+
+            <button type="button" class="preset-btn" id="btn-sample-reverse-charge" aria-pressed="false">
+              <span class="preset-btn-top">
+                <span class="preset-num">Preset 3</span>
+                <span class="badge badge-warn">FAIL · VAT RISK</span>
+              </span>
+              <strong>Cross-Border Reverse-Charge (AE)</strong>
+              <small>DE &rarr; FR 0% VAT missing Buyer VAT ID (BR-AE-02) &amp; notice (BR-AE-10)</small>
+            </button>
           </div>
 
           <div class="inspector-toolbar">
-            <button type="button" class="btn btn-primary btn-sm" id="btn-sample-380">
-              Load Sample: Invoice 380 (Leitweg-ID + 19%/7%)
+            <button type="button" class="btn btn-sky btn-sm" id="btn-sample-381" aria-pressed="false">
+              Credit Note 381 (Valid DE &rarr; FR AE)
             </button>
-            <button type="button" class="btn btn-sky btn-sm" id="btn-sample-381">
-              Load Sample: Credit Note 381 (DE &rarr; FR Reverse Charge AE)
+            <button type="button" class="btn btn-sky btn-sm" id="btn-sample-ubl" aria-pressed="false">
+              UBL 2.1 Sample (Valid XRechnung)
             </button>
             <label class="btn btn-secondary btn-sm file-btn" for="xml-file-input">
               Open Local .xml File
               <input class="sr-only" id="xml-file-input" type="file" accept=".xml,application/xml,text/xml">
             </label>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-validate-xml">Validate XML</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-validate-xml">Validate XML</button>
             <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-xml">Clear</button>
           </div>
 
-          <label class="sr-only" for="xml-input">EN 16931 CII XML Input</label>
+          <label class="sr-only" for="xml-input">EN 16931 CII or UBL 2.1 XML Input</label>
           <textarea
             class="xml-textarea"
             id="xml-input"
             spellcheck="false"
-            placeholder="Paste &lt;rsm:CrossIndustryInvoice&gt; XML here or click a sample button above..."
+            placeholder="Paste &lt;rsm:CrossIndustryInvoice&gt; (CII D16B) or &lt;ubl:Invoice&gt; (UBL 2.1) XML here, or click a preset above..."
           ></textarea>
 
           <div class="xml-meta-bar">
             <span class="mono" id="xml-byte-count">0 bytes · Local browser memory only (0 network requests)</span>
-            <span>Checks BR-01..BR-16, BR-CO-10..18, BR-DE-2/15/19, BR-AE, BR-IC, BT-25 Credit Notes</span>
+            <span>Checks BR-01..16, BR-CO-10..18, BR-S-08, BR-DE-2/15/17/19, BR-AE, BR-IC &amp; UBL 2.1</span>
           </div>
 
           <div class="verdict-banner" id="inspector-verdict" role="status" aria-live="polite">
             <div class="verdict-main">
               <span class="badge badge-info">READY</span>
-              <span class="verdict-title">Load a sample or paste XML to run EN 16931 inspection</span>
+              <span class="verdict-title">Select a preset or paste XML to run EN 16931 inspection</span>
             </div>
             <div class="verdict-metrics tabular">
+              <span>Score: 0/100</span>
               <span>Checks: 0</span>
               <span>Errors: 0</span>
               <span>Warnings: 0</span>
             </div>
           </div>
 
+          <div class="export-bar">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-apply-autofix" disabled>
+              Apply Auto-Fix Patch &amp; Re-Validate
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-json">
+              Download Audit Report (JSON)
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-html">
+              Download Printable Report (HTML)
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-copy-fixed-xml">
+              Copy Remediated XML
+            </button>
+            <span class="export-feedback" id="export-feedback" role="status" aria-live="polite"></span>
+          </div>
+
           <div class="summary-grid" id="inspector-summary"></div>
 
-          <h4 class="diagnostics-heading">EN 16931 Rule &amp; Mathematical Reconciliation Trace</h4>
+          <div class="workbench-subhead">
+            <h4 class="diagnostics-heading">Auto-Fix XML Diff Preview</h4>
+            <span class="subhead-hint">Exact XML tags to remediate in your ERP / middleware pipeline</span>
+          </div>
+          <div class="autofix-panel" id="autofix-panel"></div>
+
+          <div class="workbench-subhead">
+            <h4 class="diagnostics-heading">EN 16931 / KoSIT Rule Diagnostics &amp; Germany 2027 Legal Impact</h4>
+            <div class="filter-tabs" role="tablist" aria-label="Filter EN 16931 rules">
+              <button type="button" class="filter-tab is-active" id="diag-filter-all" role="tab" aria-selected="true">All Rules</button>
+              <button type="button" class="filter-tab" id="diag-filter-fail" role="tab" aria-selected="false">Failures &amp; Warnings</button>
+              <button type="button" class="filter-tab" id="diag-filter-pass" role="tab" aria-selected="false">Passed</button>
+            </div>
+          </div>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Status</th>
-                  <th>Rule Code</th>
+                  <th>Severity</th>
+                  <th>Rule ID</th>
                   <th>Field (BT / BG)</th>
-                  <th>Diagnostic Detail</th>
+                  <th>Diagnostic &amp; Germany 2027 Legal Impact</th>
                 </tr>
               </thead>
               <tbody id="inspector-diagnostics-body">
@@ -290,41 +355,44 @@ cp .env.example .env &amp;&amp; npm start</code></pre>
     <section class="section" id="advisory">
       <div class="container">
         <div class="advisory-box">
-          <span class="eyebrow">VeriStack Studio · DACH B2B Compliance Engineering</span>
-          <h2>Need a Production XRechnung / Shopify / DATEV Rollout Before Jan 1, 2027?</h2>
+          <span class="eyebrow">VeriStack Studio · EU E-Invoicing Readiness Sprint</span>
+          <h2>Need a Production XRechnung / UBL / Shopify / DATEV Rollout Before Jan 1, 2027?</h2>
           <p>
             EUFlow E-Invoice's core engine is open-source under MIT. For DACH merchants, agencies, and ERP teams that
             need guaranteed production compliance, custom Shopify Plus checkout VAT capture, or multi-entity
-            <em>Steuerberater</em> DATEV verification, VeriStack Studio offers fixed-scope engineering engagements:
+            <em>Steuerberater</em> DATEV verification, VeriStack Studio offers fixed-scope engineering sprints:
           </p>
 
           <div class="grid-2">
             <div class="card">
-              <h3>B2B Compliance Wedge ($950&ndash;$1,500)</h3>
-              <p>Fixed-scope audit &amp; production verification of your XRechnung 3.0.2, ZUGFeRD 2.3, Leitweg-ID, VIES Reverse Charge, and DATEV EXTF SKR03/SKR04 mappings.</p>
+              <h3>EU E-Invoicing Readiness Sprint ($1,200&ndash;$1,800)</h3>
+              <p>Fixed-scope 5-day audit &amp; staging verification of your XRechnung 3.0.2 / UBL 2.1, ZUGFeRD 2.3, Leitweg-ID, VIES Reverse Charge, and DATEV EXTF SKR03/SKR04 mappings.</p>
               <ul class="check-list">
-                <li>End-to-end EN 16931 XML + PDF/A-3B validation against real order edge cases</li>
-                <li>Tax-inclusive discount &amp; partial refund (<code>TypeCode 381</code>) reconciliation</li>
+                <li>End-to-end EN 16931 XML + PDF/A-3B validation against real ERP/order edge cases</li>
+                <li>Tax-inclusive discount &amp; partial refund (<code>TypeCode 381</code>) 0-cent reconciliation</li>
                 <li>DATEV EXTF test batch prepared for your German <em>Steuerberater</em></li>
               </ul>
             </div>
 
             <div class="card">
-              <h3>Managed Shopify / ERP Rollout ($4,500&ndash;$12,000)</h3>
+              <h3>Managed Shopify / ERP Production Rollout ($4,500&ndash;$12,000)</h3>
               <p>Full multi-store or ERP-integrated deployment with hardened HTTPS HMAC webhooks, GoBD backup topology, custom EU VAT flows, and operational runbooks.</p>
               <ul class="check-list">
                 <li>Production deployment, volume durability &amp; automated GoBD hash monitoring</li>
                 <li>Custom Shopify B2B Company VAT / Leitweg-ID checkout metadata wiring</li>
-                <li>Direct maintainer engineering handover &amp; SLA support</li>
+                <li>100% Client IP transfer, maintainer handover &amp; 14-day post-launch warranty</li>
               </ul>
             </div>
           </div>
 
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">
-              Request DACH Compliance Scoping (VeriStack Studio)
+            <a class="btn btn-primary" href="https://ngrey9.github.io/veristack-studio/#services" target="_blank" rel="noopener noreferrer">
+              Book EU E-Invoicing Readiness Sprint (VeriStack Studio)
             </a>
-            <a class="btn btn-secondary" href="mailto:nguyennhanqng123@gmail.com?subject=%5BEUFlow%20DACH%20B2B%20Rollout%5D">
+            <a class="btn btn-secondary" href="https://github.com/NGrey9/euflow-einvoice" target="_blank" rel="noopener noreferrer">
+              Inspect MIT Repository on GitHub
+            </a>
+            <a class="btn btn-ghost" href="mailto:nguyennhanqng123@gmail.com?subject=%5BEUFlow%20E-Invoicing%20Readiness%20Sprint%5D">
               Email nguyennhanqng123@gmail.com
             </a>
           </div>
@@ -373,6 +441,7 @@ cp .env.example .env &amp;&amp; npm start</code></pre>
         <a href="./terms.html">Terms</a>
         <a href="./support.html">Support</a>
         <a href="https://github.com/NGrey9/euflow-einvoice" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://ngrey9.github.io/veristack-studio/#services" target="_blank" rel="noopener noreferrer">Readiness Sprint</a>
         <a href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
         <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a>
       </div>

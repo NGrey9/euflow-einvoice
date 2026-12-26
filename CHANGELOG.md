@@ -5,6 +5,17 @@ All notable changes to **EUFlow E-Invoice** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-26
+
+### Added
+- **XRechnung 3.0.2 & UBL 2.1 Live Compliance Workbench (`docs/`):**
+  - Dual-syntax client-side parser & validator supporting both **UN/CEFACT CII D16B** (`rsm:CrossIndustryInvoice`) and **OASIS UBL 2.1** (`ubl:Invoice` / `CreditNote`) 100% offline with Strict CSP (`default-src 'none'; connect-src 'none'`).
+  - **3 German & EU Enterprise Presets:** (1) Valid XRechnung 3.0.2 (`PASS 100%`, `0` errors), (2) Broken Legacy ERP Invoice (`BR-DE-15`, `BR-CO-10`, `BR-S-08`, `BR-CO-17`, `BR-DE-17`), and (3) Defective Cross-Border Intra-EU Reverse-Charge (`AE 0%` missing Buyer VAT ID `BR-AE-02` & statutory notice `BR-AE-10`), alongside Valid Credit Note `381` and Valid UBL 2.1 presets.
+  - **Germany 2027 Legal Impact Trace & Filterable Diagnostics:** Every EN 16931 / KoSIT check includes `ruleId`, `BT-xx`/`BG-xx` reference, severity badge, and § 14 UStG / KoSIT business impact explanation.
+  - **Deterministic Auto-Fix Diff Preview & 1-Click Patch Apply:** Generates exact XML tag diffs (`-`/`+`) for broken invoices and re-validates patched XML cleanly to `100/100 PASS`.
+  - **Executive Audit Report Exports:** Downloadable JSON and XSS-safe, CSP-protected Printable HTML reports.
+  - Expanded `tests/verify-repo.test.mjs` with v1.1.0 preset, UBL 2.1, Auto-Fix, Strict CSP, and XSS-escaping regression assertions.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added

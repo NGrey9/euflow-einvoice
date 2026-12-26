@@ -6,9 +6,9 @@
 [![Node.js >=24](https://img.shields.io/badge/Node.js-%3E%3D24.0.0-38bdf8.svg)](https://nodejs.org/)
 [![Standard: EN 16931](https://img.shields.io/badge/EN%2016931-XRechnung%203.0.2%20%7C%20ZUGFeRD%202.3-0f766e.svg)](https://ngrey9.github.io/euflow-einvoice/)
 
-> **Live Client-Side XRechnung 3.0.2 / EN 16931 XML Inspector (Zero Server Upload):**
+> **Live v1.1.0 XRechnung 3.0.2 & UBL 2.1 Compliance Workbench (Zero Server Upload · Strict CSP):**
 > **[https://ngrey9.github.io/euflow-einvoice/](https://ngrey9.github.io/euflow-einvoice/)**
-> Inspect and validate UN/CEFACT CII D16B XML invoices (`TypeCode 380`) and credit notes (`TypeCode 381`) directly inside your browser — checking KoSIT Leitweg-ID ISO 7064 Mod 97-10, EU-27 VAT IDs, `BT-10`, Reverse Charge `AE`/`K`, SEPA IBAN Mod-97, and cent-exact integer totals with **zero bytes uploaded to any server**.
+> Validate UN/CEFACT CII D16B and OASIS UBL 2.1 invoices directly inside your browser across 3 German/EU enterprise presets (Valid XRechnung 3.0.2, Broken Legacy ERP catching `BR-DE-15`/`BR-CO-10`/`BR-S-08`/`BR-DE-17`, and Cross-Border Reverse-Charge `AE`), preview deterministic **Auto-Fix XML Diffs**, and export **Executive Audit Reports (JSON & Printable HTML)** with **zero bytes uploaded to any server**.
 
 ---
 
@@ -167,10 +167,11 @@ euflow-einvoice/
 
 Running a German or EU B2B Shopify Plus store, custom ERP bridge, or multi-entity *Steuerberater* DATEV workflow ahead of the **January 1, 2027** deadline?
 
-- **Compliance Wedge (`$950–$1,500`, fixed scope):** EN 16931 / XRechnung 3.0.2 XML pipeline audit, Leitweg-ID / VIES Reverse Charge validation rules, and DATEV EXTF SKR03/SKR04 mapping verified against your *Steuerberater* test file.
+- **EU E-Invoicing Readiness Sprint (`$1,200–$1,800`, fixed scope):** EN 16931 / XRechnung 3.0.2 / UBL 2.1 pipeline audit, Leitweg-ID / VIES Reverse Charge validation rules, and DATEV EXTF SKR03/SKR04 mapping verified against your *Steuerberater* test file.
 - **Managed Shopify / ERP Rollout (`$4,500–$12,000`):** Production deployment with hardened HTTPS webhook ingestion, GoBD archive backup topology, multi-store tax-regime rules, automated Credit Note `381` reconciliation, and handover runbooks.
 
 Get in touch directly with the maintainer:
+- **EU E-Invoicing Readiness Sprint (VeriStack Studio):** [https://ngrey9.github.io/veristack-studio/#services](https://ngrey9.github.io/veristack-studio/#services)
 - **VeriStack Studio Contact:** [https://ngrey9.github.io/veristack-studio/#contact](https://ngrey9.github.io/veristack-studio/#contact)
 - **Direct Email:** [nguyennhanqng123@gmail.com](mailto:nguyennhanqng123@gmail.com)
 
