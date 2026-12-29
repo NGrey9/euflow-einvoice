@@ -11,7 +11,7 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const DOCS_DIR = path.join(ROOT, 'docs');
 
-const HTML_FILES = ['index.html', 'privacy.html', 'terms.html', 'support.html'];
+const HTML_FILES = ['index.html', 'privacy.html', 'terms.html', 'refund.html', 'support.html'];
 const ALL_DOCS_FILES = [...HTML_FILES, 'styles.css', 'app.js', 'favicon.svg'];
 
 const POLAR_EUFLOW_SOLO =
@@ -141,6 +141,7 @@ test('Required OpenSSF, Shopify App, CI & GitHub Pages files exist cleanly', () 
     'docs/index.html',
     'docs/privacy.html',
     'docs/terms.html',
+    'docs/refund.html',
     'docs/support.html'
   ];
 
@@ -235,6 +236,15 @@ test('All 4 docs/ HTML pages have balanced tags, zero broken links, and GitHub P
             ALLOWED_POLAR_URLS.has(value),
             `docs/${file}: unauthorized Polar.sh checkout URL ${value}`
           );
+          continue;
+        }
+        if (u.hostname === ['polar', 'sh'].join('.')) {
+          assert.equal(
+            value,
+            'https://polar.sh/ngrey9-studio/portal',
+            `docs/${file}: only verified Polar.sh Customer Portal URL is permitted (${value})`
+          );
+          continue;
         }
         assert.ok(!disallowedHosts.has(u.hostname), `docs/${file}: unowned or disallowed host in ${attr}="${value}"`);
         continue;
@@ -383,6 +393,7 @@ test('Repository hygiene: zero local paths, placeholders, unowned domains, unaut
     'docs/index.html',
     'docs/privacy.html',
     'docs/terms.html',
+    'docs/refund.html',
     'docs/support.html'
   ]) {
     const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
